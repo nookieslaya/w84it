@@ -1,2 +1,5 @@
 __pycache__/
 .DS_Store
+tools/**/*.mp4
+tools/**/*.wav
+tools/**/test_*.jpg
