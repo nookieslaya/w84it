@@ -1,6 +1,6 @@
 # w84it — AI video prompt pages
 
-Static site for the prompts behind the 4itclips reels. Netlify serves the `site/` folder as is.
+Static site for the prompts behind the w84itclips shorts (made with Claude, ChatGPT and other tools). Netlify serves the `site/` folder as is.
 
 ## Pages
 - `/` — neutral landing page (no prompt list).
@@ -9,6 +9,5 @@ Static site for the prompts behind the 4itclips reels. Netlify serves the `site/
 - Every page has `noindex`, and `robots.txt` blocks search engines.
 
 ## Adding a prompt
-1. Add a still to `site/img/<id>.jpg` (about 640 px wide).
-2. Add an entry to `content/prompts.json` (`id`, `slug` with a random suffix, `date`, `title`, `desc`, `img`, `tags`, `versions.claude`, `versions.ai`).
-3. Run `python3 build.py`, commit and push. Netlify redeploys automatically.
+1. Add an entry to `content/prompts.json`: `id`, `slug` (with a random suffix), `date`, `title`, `desc`, `tags` and `versions` — a list of `{label, text}`, one per tool (e.g. "For Claude", "For ChatGPT", "For Kling, Seedance, Veo"). One version hides the tabs.
+2. Run `python3 build.py`, commit and push. Netlify redeploys automatically.

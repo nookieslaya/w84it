@@ -20,10 +20,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
-main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#0a0f26}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
-.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+main .wrap{max-width:820px}
+.steps{list-style:none;margin:20px 0 24px;padding:16px 18px;display:grid;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 .steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
 .steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:600}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;background:#0f1738;padding:4px;border-radius:12px;width:fit-content;max-width:100%;margin-bottom:12px}
@@ -33,26 +31,16 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Inter,san
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .count{color:var(--mute);font-size:13px;margin-left:auto;white-space:nowrap}
 .copy.done{background:#7fd6a0;border-color:#7fd6a0}
-@media(max-width:820px){main .wrap{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<main class="band"><div class="intro" style="max-width:1180px;margin:0 auto 22px">
+<main class="band"><div class="wrap">
   <h1>Santa&#x27;s gift drop</h1>
   <p class="mute" style="margin:0;max-width:62ch">Santa&#x27;s sleigh drops a gift, it lands in the snow, the lid pops off and your product rises out for a glowing hero shot.</p>
-</div><div class="wrap">
- <section>
-  <div class="shot"><img src="../../img/santa-gift.jpg" alt="Still from the Santa&#x27;s gift drop video"></div>
   <ol class="steps">
    <li><b>1</b><span>Pick the version for your tool.</span></li>
-   <li><b>2</b><span>Copy the prompt and paste it into Claude or your video generator.</span></li>
+   <li><b>2</b><span>Copy the prompt and paste it into your AI tool.</span></li>
    <li><b>3</b><span>Attach a clear photo of your product, ideally on a plain background.</span></li>
   </ol>
- </section>
- <section>
-  <div class="tabs" role="tablist">
-   <button class="tab on" data-v="claude" role="tab" aria-selected="true">For Claude</button>
-   <button class="tab" data-v="ai" role="tab" aria-selected="false">For Kling, Seedance, Veo</button>
-  </div>
-  <pre data-v="claude">🎄 PROMPT FOR CLAUDE (attach a photo of your product):
+  <div class="tabs" role="tablist"><button class="tab on" data-v="0" role="tab" aria-selected="true">For Claude</button><button class="tab" data-v="1" role="tab" aria-selected="false">For Kling, Seedance, Veo</button></div><pre data-v="0">🎄 PROMPT FOR CLAUDE (attach a photo of your product):
 
 Make me a finished 10-second MP4 video, 16:9, with music. Draw everything with code in a cozy fairy-tale style (characters move in stop-motion at 12 fps; camera and light effects are smooth).
 
@@ -64,8 +52,7 @@ Cut my product out of the attached photo and keep it exactly as it is.
 4.6–6s: the lid pops off, golden light bursts out and my product rises out of the gift.
 6–10s: hero shot: my product floats above the gift with a warm glow, light sweeps across it, sparkles orbit, fairy lights twinkle.
 
-Music: fairy-tale music box, sleigh bells, magical chimes. No on-screen text.</pre>
-  <pre data-v="ai" hidden>🎄 PROMPT (attach your product photo):
+Music: fairy-tale music box, sleigh bells, magical chimes. No on-screen text.</pre><pre data-v="1" hidden>🎄 PROMPT (attach your product photo):
 
 10-second 16:9 video, premium fairy-tale Christmas ad, handmade miniature style. Characters in slight stop-motion, smooth camera and light effects. No on-screen text.
 
@@ -79,8 +66,7 @@ My product must exactly match the attached photo (shape, colours, logo) and be t
 
 Sound: fairy-tale music box, sleigh bells, magical chimes.</pre>
   <div class="actions"><button class="gold copy" id="copy">Copy prompt</button><span class="count" id="count"></span></div>
-  <p class="mute" style="margin-top:22px">More prompts with every reel: <a href="https://www.instagram.com/4itclips/">@4itclips</a></p>
- </section>
+  <p class="mute" style="margin-top:22px">More prompts with every short: <a href="https://www.instagram.com/w84itclips/">@w84itclips</a></p>
 </div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>{

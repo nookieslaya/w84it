@@ -50,13 +50,14 @@ def head(title, desc, robots="noindex, nofollow", rel="../../"):
 
 # ------------------------------------------------------------- prompt page
 def prompt_page(p):
-    v = p["versions"]
+    vs = p["versions"]
+    tabs = "".join(f'<button class="tab{" on" if i == 0 else ""}" data-v="{i}" role="tab" aria-selected="{str(i == 0).lower()}">{E(v["label"])}</button>' for i, v in enumerate(vs))
+    pres = "".join(f'<pre data-v="{i}"{"" if i == 0 else " hidden"}>{E(v["text"])}</pre>' for i, v in enumerate(vs))
+    tabbar = f'<div class="tabs" role="tablist">{tabs}</div>' if len(vs) > 1 else ""
     return head(f'{p["title"]} · AI video prompt', p["desc"]) + """
 <style>
-main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#0a0f26}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
-.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+main .wrap{max-width:820px}
+.steps{list-style:none;margin:20px 0 24px;padding:16px 18px;display:grid;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 .steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
 .steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:600}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;background:#0f1738;padding:4px;border-radius:12px;width:fit-content;max-width:100%;margin-bottom:12px}
@@ -66,30 +67,18 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Inter,san
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .count{color:var(--mute);font-size:13px;margin-left:auto;white-space:nowrap}
 .copy.done{background:#7fd6a0;border-color:#7fd6a0}
-@media(max-width:820px){main .wrap{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<main class="band"><div class="intro" style="max-width:1180px;margin:0 auto 22px">
+<main class="band"><div class="wrap">
   <h1>""" + E(p["title"]) + """</h1>
   <p class="mute" style="margin:0;max-width:62ch">""" + E(p["desc"]) + """</p>
-</div><div class="wrap">
- <section>
-  <div class="shot"><img src="../../""" + E(p["img"]) + f"""" alt="Still from the {E(p["title"])} video"></div>
   <ol class="steps">
    <li><b>1</b><span>Pick the version for your tool.</span></li>
-   <li><b>2</b><span>Copy the prompt and paste it into Claude or your video generator.</span></li>
+   <li><b>2</b><span>Copy the prompt and paste it into your AI tool.</span></li>
    <li><b>3</b><span>Attach a clear photo of your product, ideally on a plain background.</span></li>
   </ol>
- </section>
- <section>
-  <div class="tabs" role="tablist">
-   <button class="tab on" data-v="claude" role="tab" aria-selected="true">For Claude</button>
-   <button class="tab" data-v="ai" role="tab" aria-selected="false">For Kling, Seedance, Veo</button>
-  </div>
-  <pre data-v="claude">{E(v["claude"])}</pre>
-  <pre data-v="ai" hidden>{E(v["ai"])}</pre>
+  """ + tabbar + pres + f"""
   <div class="actions"><button class="gold copy" id="copy">Copy prompt</button><span class="count" id="count"></span></div>
-  <p class="mute" style="margin-top:22px">More prompts with every reel: <a href="{E(DATA["instagram"])}">@4itclips</a></p>
- </section>
+  <p class="mute" style="margin-top:22px">More prompts with every short: <a href="{E(DATA["instagram"])}">{E(DATA["instagram_handle"])}</a></p>
 </div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>{{
@@ -106,7 +95,7 @@ upd();
 # ------------------------------------------------------------- owner studio
 def studio_page(prompts):
     items = [dict(title=p["title"], desc=p["desc"], date=p["date"], tags=p.get("tags", []),
-                  url="/p/" + p["slug"] + "/", img="/" + p["img"], claude=p["versions"]["claude"], ai=p["versions"]["ai"])
+                  url="/p/" + p["slug"] + "/", text=" ".join(v["text"] for v in p["versions"]), first=p["versions"][0]["text"])
              for p in sorted(prompts, key=lambda p: p["date"], reverse=True)]
     js_data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
     return head("Prompt studio", "Private list of all prompts.", rel="../") + """
@@ -118,8 +107,7 @@ def studio_page(prompts):
 .chip{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:999px;min-height:38px;padding:6px 14px;font-weight:500}
 .chip.on{background:var(--ink);color:#0d1430;border-color:var(--ink)}
 .list{display:grid;gap:14px;margin-top:22px}
-.row{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
-.row img{width:160px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
 .row h2{font:700 22px/1.15 Fraunces,Georgia,serif;margin:0 0 4px}
 .row p{margin:0;color:var(--mute);font-size:15px}
 .meta{font-size:13px;color:var(--mute);margin-top:6px}
@@ -127,7 +115,7 @@ def studio_page(prompts):
 .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:end}
 .empty{color:var(--mute);padding:30px 0}
 mark{background:var(--gold);color:#1a1405;border-radius:3px}
-@media(max-width:760px){.row{grid-template-columns:96px minmax(0,1fr)}.row img{width:96px}.btns{grid-column:1/-1;justify-content:start}}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.btns{justify-content:start}}
 </style></head><body>
 <main class="band"><div class="wrap">
  <div class="top">
@@ -147,8 +135,8 @@ const tags=[...new Set(DATA.flatMap(d=>d.tags))].sort();let tag='';
 const q=document.getElementById('q'),list=document.getElementById('list'),chips=document.getElementById('chips');
 const drawChips=()=>{chips.innerHTML=['All',...tags].map(t=>`<button class="chip${(t==='All'?!tag:tag===t)?' on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('')};
 const draw=()=>{const s=q.value.trim().toLowerCase();
- const rows=DATA.filter(d=>(!tag||d.tags.includes(tag))&&(!s||[d.title,d.desc,d.tags.join(' '),d.claude,d.ai].join(' ').toLowerCase().includes(s)));
- list.innerHTML=rows.length?rows.map((d,i)=>`<article class="row"><img src="${esc(d.img)}" alt="">
+ const rows=DATA.filter(d=>(!tag||d.tags.includes(tag))&&(!s||[d.title,d.desc,d.tags.join(' '),d.text].join(' ').toLowerCase().includes(s)));
+ list.innerHTML=rows.length?rows.map((d,i)=>`<article class="row" style="padding:16px 18px">
   <div><h2>${hl(d.title,s)}</h2><p>${hl(d.desc,s)}</p><div class="meta">${esc(d.date)} · ${d.tags.map(esc).join(', ')}</div>
   <div class="url">${esc(location.origin+d.url)}</div></div>
   <div class="btns"><button class="gold" data-a="link" data-i="${DATA.indexOf(d)}">Copy client link</button>
@@ -157,7 +145,7 @@ const draw=()=>{const s=q.value.trim().toLowerCase();
   :'<p class="empty">No prompts match. Clear the search or pick another tag.</p>'};
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tag=b.dataset.t==='All'?'':b.dataset.t;drawChips();draw()});
 list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=DATA[+b.dataset.i];
- if(b.dataset.a==='link')copyText(location.origin+d.url,'Client link copied');else copyText(d.claude,'Prompt copied')});
+ if(b.dataset.a==='link')copyText(location.origin+d.url,'Client link copied');else copyText(d.first,'Prompt copied')});
 q.addEventListener('input',draw);
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
 drawChips();draw();
@@ -166,12 +154,12 @@ drawChips();draw();
 
 
 def landing_page():
-    return head("4itclips · AI video prompts", "AI video prompts from 4itclips reels.", rel="") + f"""
+    return head("w84itclips · AI video prompts", "AI video prompts from w84itclips shorts.", rel="") + f"""
 <style>main{{min-height:100svh;display:grid;place-items:center;text-align:center}}main p{{max-width:46ch;margin:0 auto 18px}}</style></head><body>
 <main class="band"><div>
  <h1>Looking for a prompt?</h1>
- <p class="mute">Every reel has its own prompt link. Find it in the pinned comment or in the bio of the reel you watched.</p>
- <a class="gold" style="display:inline-grid;place-items:center;min-height:48px;padding:0 20px;border-radius:12px;text-decoration:none;font-weight:600" href="{E(DATA["instagram"])}">Open @4itclips on Instagram</a>
+ <p class="mute">Every short has its own prompt link. Find it in the pinned comment or in the bio of the short you watched.</p>
+ <a class="gold" style="display:inline-grid;place-items:center;min-height:48px;padding:0 20px;border-radius:12px;text-decoration:none;font-weight:600" href="{E(DATA["instagram"])}">Open {E(DATA["instagram_handle"])} on Instagram</a>
 </div></main></body></html>
 """
 
@@ -180,7 +168,6 @@ def main():
     # clean generated folders, keep images
     for d in os.listdir(SITE):
         full = os.path.join(SITE, d)
-        if d in ("img",): continue
         shutil.rmtree(full) if os.path.isdir(full) else os.remove(full)
     w = lambda rel, s: (os.makedirs(os.path.dirname(os.path.join(SITE, rel)), exist_ok=True),
                         open(os.path.join(SITE, rel), "w", encoding="utf-8").write(s))
