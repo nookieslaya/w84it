@@ -1,0 +1,23 @@
+{
+  "recording": "recording.mov",
+  "output": "short.mp4",
+  "speed": 1.25,
+  "segments": [[0.0, 3.2], [3.2, 6.4], [6.4, 7.6], [12.0, 16.4]],
+  "crop_px": 2,
+  "title": "Hover effect",
+  "pill": "CSS + Canvas",
+  "window_title": "hover-effect.html",
+  "accent": "#5CFFB0",
+  "hook_bolt": true,
+  "captions": [
+    {"start": 0.15, "end": 2.60, "text": "This image is alive", "highlight": ["alive"], "sub": "A hover effect built with CSS + Canvas"},
+    {"start": 2.60, "end": 3.90, "text": "Hover → it snaps together", "highlight": ["snaps"], "sub": "CSS Grid + 3D transforms, 3 × 3 tiles"},
+    {"start": 3.90, "end": 5.05, "text": "Electric edges", "highlight": ["Electric"], "sub": "Canvas 2D draws branching bolts"},
+    {"start": 5.05, "end": 7.00, "text": "Leave → it shatters again", "highlight": ["shatters"], "sub": "Every tile keeps its own offset and rotation"},
+    {"start": 7.00, "end": 9.60, "text": "Watch the edges", "highlight": ["edges"], "sub": "Sparks race around the outline once it's whole"}
+  ],
+  "punch_times": [2.72, 7.16],
+  "zoom": {"start": 7.0, "end": 9.6, "scale": 1.3, "center": [568, 404]},
+  "end_seconds": 1.9,
+  "end_text": [["Like", 0], [" & ", 0], ["comment", 1]]
+}
