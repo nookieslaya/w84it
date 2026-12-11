@@ -129,11 +129,12 @@ def knight_parts(P):
     # far pauldron
     parts.append(("metal", ell(-22, -162, 46, 34, -0.2), mul(STEEL, .7)))
     # far arm + broadsword
-    sh = np.array([-10.0, -150]); el = sh + 58 * np.array([math.sin(0.7), math.cos(0.7)])
-    hd = el + 54 * np.array([math.sin(1.55), math.cos(1.55)])
+    # optional sword pose P["sword"] = (upper-arm angle, forearm angle, blade angle); default = walking carry
+    ua, fa, ang = P.get("sword", (0.7, 1.55, -0.42 + 0.04 * math.sin(ph * 2)))
+    sh = np.array([-10.0, -150]); el = sh + 58 * np.array([math.sin(ua), math.cos(ua)])
+    hd = el + 54 * np.array([math.sin(fa), math.cos(fa)])
     parts.append(("metal", capsule(sh, el, 32, 28), mul(STEEL, .72)))
     parts.append(("metal", capsule(el, hd, 28, 26), mul(STEEL, .72)))
-    ang = -0.42 + 0.04 * math.sin(ph * 2)
     u = np.array([math.cos(ang), math.sin(ang)]); n = np.array([-u[1], u[0]])
     tip = hd + u * 200
     parts.append(("silver", np.array([hd + u * 16 + n * 10, tip - u * 26 + n * 8, tip, tip - u * 26 - n * 8, hd + u * 16 - n * 10]), SILVER))
@@ -175,16 +176,17 @@ def knight_parts(P):
     for rx, ry in ((-40, -150), (-6, -176), (30, -166)):
         parts.append(("gold", ell(rx, ry, 5, 5), GOLD))
     # near arm with gauntlet + heater shield
-    a = P["arm"]
+    # optional shield pose P["shield"] = (upper-arm angle, forearm angle, shield tilt); default = arm swing
+    a, fa2, srot = P.get("shield", (P["arm"], P["arm"] + 0.9, P["arm"] * .5))
     sh = np.array([4.0, -146]); el = sh + 60 * np.array([math.sin(a), math.cos(a)])
-    hd = el + 56 * np.array([math.sin(a + 0.9), math.cos(a + 0.9)])
+    hd = el + 56 * np.array([math.sin(fa2), math.cos(fa2)])
     parts.append(("metal", capsule(sh, el, 34, 30), STEEL))
     parts.append(("metal", capsule(el, hd, 30, 28), STEEL))
     parts.append(("gold", ell(*(el + (hd - el) * .55), 19, 17), GOLD))
     parts.append(("metal", ell(*hd, 20, 18), STEEL))
     c0 = (el + hd) / 2 + [16, 18]
-    parts.append(("gold", heater(c0, 128, 160, a * .5), GOLD))
-    parts.append(("cloth", heater(c0 + [0, -2], 112, 142, a * .5), NAVY))
+    parts.append(("gold", heater(c0, 128, 160, srot), GOLD))
+    parts.append(("cloth", heater(c0 + [0, -2], 112, 142, srot), NAVY))
     rays = []
     for i in range(12):
         t = i / 12 * 2 * math.pi
