@@ -9,5 +9,5 @@ Static site for the prompts behind the w84itclips shorts (made with Claude, Chat
 - Every page has `noindex`, and `robots.txt` blocks search engines.
 
 ## Adding a prompt
-1. Add an entry to `content/prompts.json`: `id`, `slug` (with a random suffix), `date`, `title`, `desc`, `tags` and `versions` — a list of `{label, text}`, one per tool (e.g. "For Claude", "For ChatGPT", "For Kling, Seedance, Veo"). One version hides the tabs.
+1. Add an entry to `content/prompts.json`: `id`, `slug` (with a random suffix), `date`, `title`, `desc`, `tags` and `versions` — a list of `{label, text}`, one per tool (e.g. "For Claude or ChatGPT", "For Kling, Seedance, Veo"). One version hides the tabs.
 2. Run `python3 build.py`, commit and push. Netlify redeploys automatically.

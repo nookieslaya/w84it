@@ -15,8 +15,8 @@
       ],
       "versions": [
         {
-          "label": "For Claude",
-          "text": "🎄 PROMPT FOR CLAUDE (attach a photo of your product):\n\nMake me a finished 10-second MP4 video, 16:9, with music. Draw everything with code in a cozy fairy-tale style (characters move in stop-motion at 12 fps; camera and light effects are smooth).\n\nCut my product out of the attached photo and keep it exactly as it is.\n\n0–2.4s: at dusk, Santa flies his red sleigh with two reindeer across a starry sky over a snowy forest, trailing golden sparkles. A gift in my brand colours sits on his sack.\n2.4–3.8s: the gift falls out; the camera follows it down.\n3.8–4.6s: it lands in the snow with a sparkly puff; the ribbon unties.\n4.6–6s: the lid pops off, golden light bursts out and my product rises out of the gift.\n6–10s: hero shot: my product floats above the gift with a warm glow, light sweeps across it, sparkles orbit, fairy lights twinkle.\n\nMusic: fairy-tale music box, sleigh bells, magical chimes. No on-screen text."
+          "label": "For Claude or ChatGPT",
+          "text": "🎄 PROMPT FOR CLAUDE OR CHATGPT (attach a photo of your product):\n\nMake me a finished 10-second MP4 video, 16:9, with music. Draw everything with code in a cozy fairy-tale style (characters move in stop-motion at 12 fps; camera and light effects are smooth).\n\nCut my product out of the attached photo and keep it exactly as it is.\n\n0–2.4s: at dusk, Santa flies his red sleigh with two reindeer across a starry sky over a snowy forest, trailing golden sparkles. A gift in my brand colours sits on his sack.\n2.4–3.8s: the gift falls out; the camera follows it down.\n3.8–4.6s: it lands in the snow with a sparkly puff; the ribbon unties.\n4.6–6s: the lid pops off, golden light bursts out and my product rises out of the gift.\n6–10s: hero shot: my product floats above the gift with a warm glow, light sweeps across it, sparkles orbit, fairy lights twinkle.\n\nMusic: fairy-tale music box, sleigh bells, magical chimes. No on-screen text."
         },
         {
           "label": "For Kling, Seedance, Veo",
@@ -37,8 +37,8 @@
       ],
       "versions": [
         {
-          "label": "For Claude",
-          "text": "🎄 PROMPT FOR CLAUDE (attach a photo of your product):\n\nMake me a finished 10-second MP4 video, 16:9, with music. Draw everything with code in a cozy stop-motion style (motion stepped at 12 fps, slight jitter).\n\nCut my product out of the attached photo and keep it exactly as it is. Two cartoon wooden reindeer with red harnesses and gold bells pull a red sleigh with gold runners through snow. My product rides upright in the sleigh. Blurred snowy fir forest, falling snow.\n\n0–3.5s: the sleigh enters from the left, snow sprays from hooves.\n3.5–5s: the sleigh passes the centre, product clearly visible.\n5–7.3s: smooth zoom out while the reindeer keep pulling; the sleigh speeds up and leaves frame right, leaving tracks.\n7.3–7.8s: soft dissolve.\n7.8–10s: my product alone in the snow, wrapped in warm twinkling fairy lights, logo uncovered.\n\nMusic: gentle music-box winter melody with sleigh bells. No on-screen text."
+          "label": "For Claude or ChatGPT",
+          "text": "🎄 PROMPT FOR CLAUDE OR CHATGPT (attach a photo of your product):\n\nMake me a finished 10-second MP4 video, 16:9, with music. Draw everything with code in a cozy stop-motion style (motion stepped at 12 fps, slight jitter).\n\nCut my product out of the attached photo and keep it exactly as it is. Two cartoon wooden reindeer with red harnesses and gold bells pull a red sleigh with gold runners through snow. My product rides upright in the sleigh. Blurred snowy fir forest, falling snow.\n\n0–3.5s: the sleigh enters from the left, snow sprays from hooves.\n3.5–5s: the sleigh passes the centre, product clearly visible.\n5–7.3s: smooth zoom out while the reindeer keep pulling; the sleigh speeds up and leaves frame right, leaving tracks.\n7.3–7.8s: soft dissolve.\n7.8–10s: my product alone in the snow, wrapped in warm twinkling fairy lights, logo uncovered.\n\nMusic: gentle music-box winter melody with sleigh bells. No on-screen text."
         },
         {
           "label": "For Kling, Seedance, Veo",
